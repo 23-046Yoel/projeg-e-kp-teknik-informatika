@@ -40,7 +40,7 @@
       <div class="hint">e-Logbook, Seminar &amp; Pengesahan</div>
     </div>
     <div class="stat-card">
-      <div class="label">Selesai &amp; Masuk SIAKAD</div>
+      <div class="label">Selesai &amp; Nilai Akhir Masuk</div>
       <div class="value">{{ $stats['selesai'] }}</div>
       <div class="hint">e-Dossier &amp; e-Kuitansi KP-7 terbit</div>
     </div>

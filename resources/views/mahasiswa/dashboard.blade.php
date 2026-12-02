@@ -66,7 +66,7 @@
       <div class="hint">KP-6a (Lapangan) &bull; KP-6b (Seminar)</div>
     </div>
     <div class="stat-card">
-      <div class="label">Nilai Akhir SIAKAD</div>
+      <div class="label">Nilai Akhir KP</div>
       <div class="value">{{ $kp?->nilai_akhir_huruf ?? '-' }}</div>
       <div class="hint">{{ $kp?->nilai_akhir_angka ? 'Skor: ' . $kp->nilai_akhir_angka . ' (Auto-Push)' : 'Menunggu penyelesaian' }}</div>
     </div>

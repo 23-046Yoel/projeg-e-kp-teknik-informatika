@@ -19,7 +19,7 @@
     </div>
 
     <div class="alert alert-success" style="font-family:'Segoe UI',sans-serif;">
-      Bundel arsip <strong>{{ $kp->edossier_kode }}</strong> telah lengkap dan nilai akhir telah disinkronkan ke SIAKAD.
+      Bundel arsip <strong>{{ $kp->edossier_kode }}</strong> telah lengkap dan nilai akhir telah direkap oleh sistem.
     </div>
 
     <table>
@@ -27,7 +27,7 @@
       <tr><th>Judul KP</th><td>{{ $kp->judul_kp }}</td></tr>
       <tr><th>Mitra Industri</th><td>{{ $kp->nama_instansi }} (Pembimbing: {{ $kp->mitra?->name ?? ($kp->nama_pembimbing_mitra ?: '-') }})</td></tr>
       <tr><th>Dosen Pembimbing</th><td>{{ $kp->dosen?->name }}</td></tr>
-      <tr><th>Nilai Akhir SIAKAD</th><td><strong>{{ $kp->nilai_akhir_angka }} (Huruf Mutu: {{ $kp->nilai_akhir_huruf }})</strong> &mdash; Sinkron: {{ $kp->siakad_pushed_at?->format('d M Y H:i') }}</td></tr>
+      <tr><th>Nilai Akhir KP</th><td><strong>{{ $kp->nilai_akhir_angka }} (Huruf Mutu: {{ $kp->nilai_akhir_huruf }})</strong> &mdash; Selesai: {{ $kp->siakad_pushed_at?->format('d M Y H:i') }}</td></tr>
     </table>
 
     <h4 style="margin:18px 0 8px;">Daftar Dokumen dalam Bundel e-Dossier:</h4>

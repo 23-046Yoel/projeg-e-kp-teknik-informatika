@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'e-Dossier & e-Kuitansi KP-7 — Portal e-KP')
 @section('heading', 'Bundel e-Dossier & Tanda Terima (KP-7)')
-@section('subheading', 'Arsip digital kelengkapan KP, rekap nilai SIAKAD, dan bukti tanda terima KP-7')
+@section('subheading', 'Arsip digital kelengkapan KP, rekap nilai akhir, dan bukti tanda terima KP-7')
 
 @section('content')
   @if(!$kp || $kp->status !== 'selesai')
@@ -10,14 +10,14 @@
     </div>
   @else
     <div class="alert alert-success">
-      <strong>Selamat! Pengumpulan KP Anda Selesai 100% Digital.</strong> Nilai akhir telah dikirim otomatis ke SIAKAD (<strong>Auto-Push</strong>).
+      <strong>Selamat! Pengumpulan KP Anda Selesai 100% Digital.</strong> Nilai akhir telah direkap otomatis oleh sistem.
     </div>
 
     <div class="two-col-even">
       <div class="card">
         <div class="card-header">
           <div>
-            <h3>Hasil Auto-Packaging e-Dossier &amp; Nilai SIAKAD</h3>
+            <h3>Hasil Auto-Packaging e-Dossier &amp; Nilai Akhir KP</h3>
             <p>Seluruh berkas KP digabung otomatis menjadi satu arsip terverifikasi QR Code.</p>
           </div>
           <span class="badge badge-success">{{ $kp->edossier_kode }}</span>
@@ -26,8 +26,8 @@
         <table>
           <tr><th style="width:200px;">Nilai Lapangan (KP-6a — 40%)</th><td>{{ $kp->nilai_lapangan }}</td></tr>
           <tr><th>Nilai Seminar (KP-6b — 60%)</th><td>{{ $kp->nilai_seminar }}</td></tr>
-          <tr><th>Nilai Akhir SIAKAD</th><td><strong>{{ $kp->nilai_akhir_angka }} (Huruf Mutu: {{ $kp->nilai_akhir_huruf }})</strong></td></tr>
-          <tr><th>Status Push SIAKAD</th><td><span class="badge badge-success">Terkirim Otomatis ({{ $kp->siakad_pushed_at?->format('d M Y H:i') }})</span></td></tr>
+          <tr><th>Nilai Akhir KP</th><td><strong>{{ $kp->nilai_akhir_angka }} (Huruf Mutu: {{ $kp->nilai_akhir_huruf }})</strong></td></tr>
+          <tr><th>Status Rekap Nilai</th><td><span class="badge badge-success">Terekap Otomatis ({{ $kp->siakad_pushed_at?->format('d M Y H:i') }})</span></td></tr>
           <tr><th>Isi Bundel e-Dossier</th><td>KP-5, KP-6a, KP-6b, Lembar Pengesahan e-Sign, &amp; {{ $kp->laporan_final_nama }}</td></tr>
         </table>
 

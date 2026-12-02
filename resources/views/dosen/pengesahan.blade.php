@@ -35,7 +35,7 @@
         @if($app->status === 'menunggu_pengesahan')
           <form method="POST" action="{{ route('dosen.pengesahan.approve', $app) }}">
             @csrf
-            <button type="submit" class="btn btn-success">1-Click e-Sign Lembar Pengesahan (Terbitkan e-Dossier &amp; SIAKAD)</button>
+            <button type="submit" class="btn btn-success">1-Click e-Sign Lembar Pengesahan (Terbitkan e-Dossier &amp; Nilai Akhir)</button>
           </form>
 
           <details style="flex-basis:100%;margin-top:4px;">
@@ -54,7 +54,7 @@
             </form>
           </details>
         @elseif($app->status === 'selesai')
-          <span class="badge badge-success">Sudah Disahkan ({{ $app->pengesahan_signed_at?->format('d M Y H:i') }}) &bull; SIAKAD: {{ $app->nilai_akhir_angka }} ({{ $app->nilai_akhir_huruf }})</span>
+          <span class="badge badge-success">Sudah Disahkan ({{ $app->pengesahan_signed_at?->format('d M Y H:i') }}) &bull; Nilai Akhir: {{ $app->nilai_akhir_angka }} ({{ $app->nilai_akhir_huruf }})</span>
           <a href="{{ route('dokumen.edossier', $app) }}" class="btn btn-primary btn-sm">Lihat e-Dossier</a>
         @else
           <span class="badge badge-warning">Menunggu tahapan seminar / upload laporan final selesai untuk e-Sign Pengesahan.</span>

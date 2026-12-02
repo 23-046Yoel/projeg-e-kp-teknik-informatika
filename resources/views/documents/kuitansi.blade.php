@@ -28,7 +28,7 @@
       <tr><th>NIM / Prodi</th><td>{{ $kp->mahasiswa->identifier }} &bull; {{ $kp->mahasiswa->prodi }}</td></tr>
       <tr><th>Judul KP</th><td>{{ $kp->judul_kp }}</td></tr>
       <tr><th>Kode Bundel e-Dossier</th><td><strong>{{ $kp->edossier_kode }}</strong></td></tr>
-      <tr><th>Nilai Akhir SIAKAD</th><td><strong>{{ $kp->nilai_akhir_angka }} (Huruf Mutu: {{ $kp->nilai_akhir_huruf }})</strong></td></tr>
+      <tr><th>Nilai Akhir KP</th><td><strong>{{ $kp->nilai_akhir_angka }} (Huruf Mutu: {{ $kp->nilai_akhir_huruf }})</strong></td></tr>
       <tr><th>Waktu Terbit</th><td>{{ $kp->siakad_pushed_at?->format('d M Y, H:i') }} WIB</td></tr>
     </table>
 

@@ -7,7 +7,7 @@
     2 => ['title' => '2. ACC & Surat', 'desc' => 'e-Sign & Undangan Mitra'],
     3 => ['title' => '3. Pelaksanaan', 'desc' => 'e-Logbook & Nilai KP-6a'],
     4 => ['title' => '4. Seminar & Revisi', 'desc' => 'KP-6b, KP-5 & Laporan'],
-    5 => ['title' => '5. Selesai', 'desc' => 'e-Dossier, SIAKAD & KP-7'],
+    5 => ['title' => '5. Selesai', 'desc' => 'e-Dossier, Nilai & KP-7'],
   ];
 @endphp
 

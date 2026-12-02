@@ -7,7 +7,7 @@
   <div class="card">
     <div class="card-header">
       <div>
-        <h3>Antrean Pengajuan Lolos Validasi SIAKAD</h3>
+        <h3>Antrean Pengajuan Lolos Validasi Berkas SKS</h3>
         <p>Tidak perlu cetak kertas, cap basah, atau menyerahkan hardcopy ke mahasiswa.</p>
       </div>
       <span class="badge badge-warning">{{ $pending->count() }} Menunggu Persetujuan</span>
@@ -29,7 +29,7 @@
               <td>
                 <strong>{{ $app->mahasiswa->name }}</strong><br>
                 <small>{{ $app->mahasiswa->identifier }}</small><br>
-                <span class="badge badge-success">{{ $app->sks_tervalidasi }} SKS (Lolos API SIAKAD)</span>
+                <span class="badge badge-success">{{ $app->sks_tervalidasi }} SKS (Tervalidasi)</span>
               </td>
               <td>
                 <strong>{{ $app->nama_instansi }}</strong><br>
@@ -40,7 +40,7 @@
                 <strong>{{ $app->judul_kp }}</strong><br>
                 <small>{{ $app->tanggal_mulai->format('d M Y') }} &ndash; {{ $app->tanggal_selesai->format('d M Y') }}</small><br>
                 <small style="color:var(--text-soft);">
-                  Bukti SKS: {{ $app->bukti_sks_nama ?? 'Tervalidasi SIAKAD' }} &bull;
+                  Bukti SKS: {{ $app->bukti_sks_nama ?? 'Tervalidasi Koordinator' }} &bull;
                   Surat Mitra: {{ $app->surat_konfirmasi_nama ?? '-' }}
                 </small>
               </td>

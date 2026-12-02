@@ -2,7 +2,7 @@
   <div class="card-header">
     <div>
       <h3>Riwayat Aktivitas &amp; Integrasi Sistem</h3>
-      <p>Catatan sinkronisasi SIAKAD, pengiriman email, dan pengesahan dokumen.</p>
+      <p>Catatan rekap nilai, pengiriman email, dan pengesahan dokumen.</p>
     </div>
   </div>
   <div class="log-feed">

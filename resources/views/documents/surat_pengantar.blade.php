@@ -24,7 +24,7 @@
 
     <p>Kepada Yth.<br><strong>Pimpinan / HRD {{ $kp->nama_instansi }}</strong><br>{{ $kp->alamat_instansi }}</p>
 
-    <p>Dengan hormat, kami menerangkan bahwa mahasiswa Program Studi S-1 Teknik Informatika Universitas Trunojoyo Madura di bawah ini telah memenuhi syarat akademik (&ge; 80 SKS tervalidasi SIAKAD) untuk melaksanakan Kerja Praktik:</p>
+    <p>Dengan hormat, kami menerangkan bahwa mahasiswa Program Studi S-1 Teknik Informatika Universitas Trunojoyo Madura di bawah ini telah memenuhi syarat akademik (&ge; 80 SKS tervalidasi Koordinator KP) untuk melaksanakan Kerja Praktik:</p>
 
     <table>
       <tr><th style="width:180px;">Nama Mahasiswa</th><td><strong>{{ $kp->mahasiswa->name }}</strong></td></tr>

@@ -426,9 +426,9 @@ class KpWorkflowService
 
         $this->logAutomation(
             $kp,
-            'Sinkronisasi SIAKAD',
-            'Pengiriman Nilai SIAKAD & Penerbitan KP-7',
-            "Nilai akhir {$nilaiAkhir} ({$huruf}) otomatis masuk SIAKAD & Dasbor Koordinator. e-Kuitansi {$kuitansiNomor} siap diunduh mahasiswa.",
+            'Rekap Nilai Akhir',
+            'Rekap Nilai Akhir & Penerbitan KP-7',
+            "Nilai akhir {$nilaiAkhir} ({$huruf}) otomatis masuk ke Dasbor Koordinator KP. e-Kuitansi {$kuitansiNomor} siap diunduh mahasiswa.",
             'success'
         );
 
