@@ -88,7 +88,6 @@
               <td>
                 @if($app->nilai_akhir_angka)
                   <strong>{{ $app->nilai_akhir_angka }} ({{ $app->nilai_akhir_huruf }})</strong><br>
-                  <small style="color:var(--success);">Tersinkron SIAKAD</small>
                 @else
                   <span style="color:var(--text-soft);">-</span>
                 @endif

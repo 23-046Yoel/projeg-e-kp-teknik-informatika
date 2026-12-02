@@ -140,6 +140,21 @@ class DosenController extends Controller
         return redirect()->route('dosen.seminar')->with('success', $msg);
     }
 
+    public function rejectSeminarSchedule(KpApplication $kp): RedirectResponse
+    {
+        abort_if($kp->dosen_id !== auth()->id(), 403);
+
+        $kp->update([
+            'seminar_usulan_at' => null,
+            'seminar_usulan_ruang' => null,
+            'seminar_acc_dosen' => false,
+            'seminar_acc_dosen_at' => null,
+        ]);
+
+        return redirect()->route('dosen.seminar')
+            ->with('success', 'Usulan jadwal seminar ditolak. Mahasiswa diminta mengajukan ulang jadwal.');
+    }
+
     public function pengesahan(): View
     {
         $user = auth()->user();

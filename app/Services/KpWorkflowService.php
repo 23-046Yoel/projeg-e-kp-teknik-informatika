@@ -522,6 +522,62 @@ class KpWorkflowService
         return $kp->fresh();
     }
 
+    /**
+     * Mahasiswa mengusulkan jadwal Seminar Pembimbing Mitra (terpisah dari Seminar Dosen).
+     */
+    public function proposeSeminarMitra(KpApplication $kp, string $tanggalJam, string $ruang): KpApplication
+    {
+        $kp->update([
+            'seminar_mitra_usulan_at' => $tanggalJam,
+            'seminar_mitra_usulan_ruang' => $ruang,
+            'seminar_acc_mitra' => false,
+            'seminar_acc_mitra_at' => null,
+        ]);
+
+        $this->logAutomation(
+            $kp,
+            'Usulan Seminar Mitra',
+            'Mahasiswa Mengusulkan Jadwal Seminar Mitra',
+            "Mahasiswa mengusulkan Seminar Pembimbing Mitra pada {$kp->fresh()->seminar_mitra_usulan_at->format('d M Y H:i')} di {$ruang}.",
+            'info'
+        );
+
+        return $kp->fresh();
+    }
+
+    /**
+     * Upload dokumentasi seminar (Mitra atau Dosen Pembimbing).
+     */
+    public function uploadSeminarDokumentasi(KpApplication $kp, string $jenis, UploadedFile $file): KpApplication
+    {
+        $path = $file->store('seminar_dokumentasi', 'public');
+        $nama = $file->getClientOriginalName();
+
+        if ($jenis === 'mitra') {
+            $kp->update([
+                'seminar_mitra_dok_path' => $path,
+                'seminar_mitra_dok_nama' => $nama,
+            ]);
+            $label = 'Seminar Pembimbing Mitra';
+        } else {
+            $kp->update([
+                'seminar_dosen_dok_path' => $path,
+                'seminar_dosen_dok_nama' => $nama,
+            ]);
+            $label = 'Seminar Dosen Pembimbing';
+        }
+
+        $this->logAutomation(
+            $kp,
+            'Dokumentasi Seminar',
+            "Dokumentasi {$label} Diunggah",
+            "File dokumentasi {$label} ({$nama}) berhasil diunggah.",
+            'success'
+        );
+
+        return $kp->fresh();
+    }
+
     public static function konversiHuruf(float $nilai): string
     {
         return match (true) {

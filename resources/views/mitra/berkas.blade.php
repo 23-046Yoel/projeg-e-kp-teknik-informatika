@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Cek Berkas & Laporan KP — POV Mitra')
-@section('heading', 'Pemeriksaan Berkas & Laporan KP Mahasiswa')
-@section('subheading', 'Preview dan download seluruh berkas, lampiran logbook, serta laporan KP mahasiswa di instansi Anda')
+@section('heading', request('fokus') === 'laporan' ? 'Review Laporan KP Mahasiswa' : 'Review Berkas KP (KP-3a s.d. KP-8)')
+@section('subheading', request('fokus') === 'laporan' ? 'Preview, download, dan berikan ACC untuk Laporan KP mahasiswa' : 'Preview, download, dan berikan ACC untuk Berkas KP (KP-3a s.d. KP-8) mahasiswa')
 
 @section('content')
   @forelse($applications as $app)
@@ -18,7 +18,7 @@
         @endif
       </div>
 
-      @include('partials.berkas_review_table', ['app' => $app])
+      @include('partials.berkas_review_table', ['app' => $app, 'fokus' => request('fokus')])
 
       <form method="POST" action="{{ route('mitra.berkas.acc', $app) }}" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
         @csrf

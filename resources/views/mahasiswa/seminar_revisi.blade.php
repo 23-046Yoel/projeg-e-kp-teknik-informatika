@@ -9,45 +9,95 @@
   @else
     @include('partials.template_downloads', ['kp' => $kp])
 
-    @if($kp->approvedLogbookCount() >= 2 && $kp->nilai_lapangan !== null && $kp->nilai_seminar === null)
-      <div class="card" style="margin-bottom:16px;">
-        <div class="card-header">
-          <div>
-            <h3>Kesepakatan Jadwal Seminar KP</h3>
-            <p>Usulkan tanggal &amp; ruang seminar agar disetujui bersama oleh Dosen Pembimbing dan Pembimbing Mitra.</p>
-          </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <span class="badge badge-{{ $kp->seminar_acc_dosen ? 'success' : 'warning' }}">
-              Dosen: {{ $kp->seminar_acc_dosen ? 'ACC' : 'Menunggu' }}
-            </span>
+    @if($kp->approvedLogbookCount() >= 2 && $kp->berkas_kp_path && $kp->laporan_final_path)
+      <div class="two-col-even" style="margin-bottom:16px;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>1. Seminar Pembimbing Mitra</h3>
+              <p>Jadwal &amp; dokumentasi seminar bersama Pembimbing Lapangan.</p>
+            </div>
             <span class="badge badge-{{ $kp->seminar_acc_mitra ? 'success' : 'warning' }}">
               Mitra: {{ $kp->seminar_acc_mitra ? 'ACC' : 'Menunggu' }}
             </span>
           </div>
-        </div>
-        <form method="POST" action="{{ route('mahasiswa.seminar.propose') }}">
-          @csrf
-          <div class="form-grid">
+          <form method="POST" action="{{ route('mahasiswa.seminar_mitra.propose') }}" style="margin-bottom:12px;">
+            @csrf
             <div class="form-group">
-              <label>Usulan Tanggal &amp; Jam Seminar <span class="req">*</span></label>
+              <label>Tanggal &amp; Jam Seminar Mitra <span class="req">*</span></label>
+              <input type="datetime-local" name="seminar_mitra_usulan_at" class="form-control"
+                value="{{ old('seminar_mitra_usulan_at', $kp->seminar_mitra_usulan_at?->format('Y-m-d\TH:i')) }}" required />
+            </div>
+            <div class="form-group">
+              <label>Tempat / Link Seminar Mitra <span class="req">*</span></label>
+              <input type="text" name="seminar_mitra_usulan_ruang" class="form-control"
+                value="{{ old('seminar_mitra_usulan_ruang', $kp->seminar_mitra_usulan_ruang) }}"
+                placeholder="Contoh: Ruang Meeting Instansi / Zoom" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Ajukan Jadwal Seminar Mitra</button>
+          </form>
+          @if($kp->seminar_acc_mitra)
+            <form method="POST" action="{{ route('mahasiswa.seminar_dok.upload', 'mitra') }}" enctype="multipart/form-data">
+              @csrf
+              <div class="form-group">
+                <label>Dokumentasi Seminar Mitra (Foto/PDF/DOCX)</label>
+                <input type="file" name="dokumentasi" class="form-control" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" required />
+                @if($kp->seminar_mitra_dok_nama)
+                  <small style="color:var(--success, #16a34a);">Terunggah: {{ $kp->seminar_mitra_dok_nama }}</small>
+                @endif
+              </div>
+              <button type="submit" class="btn btn-outline btn-sm">Unggah Dokumentasi Mitra</button>
+            </form>
+          @else
+            <div class="alert alert-info" style="margin-bottom:0;font-size:12px;">
+              Upload dokumentasi seminar Mitra dibuka setelah jadwal Seminar Mitra di-ACC.
+            </div>
+          @endif
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>2. Seminar Dosen Pembimbing</h3>
+              <p>Jadwal &amp; dokumentasi seminar bersama Dosen Pembimbing.</p>
+            </div>
+            <span class="badge badge-{{ $kp->seminar_acc_dosen ? 'success' : 'warning' }}">
+              Dosen: {{ $kp->seminar_acc_dosen ? 'ACC' : 'Menunggu' }}
+            </span>
+          </div>
+          <form method="POST" action="{{ route('mahasiswa.seminar.propose') }}" style="margin-bottom:12px;">
+            @csrf
+            <div class="form-group">
+              <label>Tanggal &amp; Jam Seminar Dosen <span class="req">*</span></label>
               <input type="datetime-local" name="seminar_usulan_at" class="form-control"
                 value="{{ old('seminar_usulan_at', $kp->seminar_usulan_at?->format('Y-m-d\TH:i') ?? $kp->jadwal_seminar_at?->format('Y-m-d\TH:i')) }}" required />
             </div>
             <div class="form-group">
-              <label>Ruang / Link Meeting Seminar <span class="req">*</span></label>
+              <label>Ruang / Link Seminar Dosen <span class="req">*</span></label>
               <input type="text" name="seminar_usulan_ruang" class="form-control"
                 value="{{ old('seminar_usulan_ruang', $kp->seminar_usulan_ruang ?? $kp->ruang_seminar) }}"
-                placeholder="Contoh: Ruang Sidang Informatika / Zoom Link" required />
+                placeholder="Contoh: Ruang Sidang Informatika / Zoom" required />
             </div>
-            <div class="form-group full">
-              <label>Catatan Pengajuan (Opsional)</label>
-              <input type="text" name="seminar_catatan_pengajuan" class="form-control"
-                value="{{ old('seminar_catatan_pengajuan', $kp->seminar_catatan_pengajuan) }}"
-                placeholder="Catatan tambahan untuk Dosen Pembimbing &amp; Pembimbing Mitra..." />
+            <button type="submit" class="btn btn-primary btn-sm">Ajukan Jadwal Seminar Dosen</button>
+          </form>
+          @if($kp->seminar_acc_dosen)
+            <form method="POST" action="{{ route('mahasiswa.seminar_dok.upload', 'dosen') }}" enctype="multipart/form-data">
+              @csrf
+              <div class="form-group">
+                <label>Dokumentasi Seminar Dosen (Foto/PDF/DOCX)</label>
+                <input type="file" name="dokumentasi" class="form-control" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" required />
+                @if($kp->seminar_dosen_dok_nama)
+                  <small style="color:var(--success, #16a34a);">Terunggah: {{ $kp->seminar_dosen_dok_nama }}</small>
+                @endif
+              </div>
+              <button type="submit" class="btn btn-outline btn-sm">Unggah Dokumentasi Dosen</button>
+            </form>
+          @else
+            <div class="alert alert-info" style="margin-bottom:0;font-size:12px;">
+              Upload dokumentasi seminar Dosen dibuka setelah jadwal Seminar Dosen di-ACC.
             </div>
-          </div>
-          <button type="submit" class="btn btn-primary">Ajukan / Perbarui Usulan Jadwal Seminar</button>
-        </form>
+          @endif
+        </div>
       </div>
     @endif
 

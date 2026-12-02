@@ -126,6 +126,21 @@ class MitraController extends Controller
         return redirect()->route('mitra.nilai')->with('success', $msg);
     }
 
+    public function rejectSeminarSchedule(KpApplication $kp): RedirectResponse
+    {
+        abort_if($kp->mitra_id !== auth()->id(), 403);
+
+        $kp->update([
+            'seminar_mitra_usulan_at' => null,
+            'seminar_mitra_usulan_ruang' => null,
+            'seminar_acc_mitra' => false,
+            'seminar_acc_mitra_at' => null,
+        ]);
+
+        return redirect()->route('mitra.nilai')
+            ->with('success', 'Usulan jadwal Seminar Mitra ditolak. Mahasiswa diminta mengajukan ulang jadwal.');
+    }
+
     public function berkasLaporan(): View
     {
         $user = auth()->user();

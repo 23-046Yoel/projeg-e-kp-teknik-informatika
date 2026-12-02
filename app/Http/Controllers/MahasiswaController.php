@@ -43,8 +43,8 @@ class MahasiswaController extends Controller
             'judul_kp' => ['required', 'string', 'min:10', 'max:255'],
             'tanggal_mulai' => ['required', 'date'],
             'tanggal_selesai' => ['required', 'date', 'after:tanggal_mulai'],
-            'bukti_sks' => [$existing?->bukti_sks_path ? 'nullable' : 'required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:4096'],
-            'surat_konfirmasi' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:4096'],
+            'bukti_sks' => [$existing?->bukti_sks_path ? 'nullable' : 'required', 'file', 'extensions:pdf,jpg,jpeg,png,doc,docx', 'max:4096'],
+            'surat_konfirmasi' => ['nullable', 'file', 'extensions:pdf,jpg,jpeg,png,doc,docx', 'max:4096'],
         ], [
             'nama_instansi.required' => 'Nama instansi mitra wajib diisi.',
             'email_instansi.email' => 'Format email resmi mitra tidak valid.',
@@ -185,6 +185,43 @@ class MahasiswaController extends Controller
 
         return redirect()->route('mahasiswa.seminar_revisi')
             ->with('success', 'Usulan jadwal seminar berhasil dikirim ke Dosen Pembimbing & Pembimbing Mitra.');
+    }
+
+    public function proposeSeminarMitra(Request $request): RedirectResponse
+    {
+        $kp = auth()->user()->kpApplication;
+        abort_if(!$kp, 404);
+
+        $data = $request->validate([
+            'seminar_mitra_usulan_at' => ['required', 'date'],
+            'seminar_mitra_usulan_ruang' => ['required', 'string', 'max:160'],
+        ], [
+            'seminar_mitra_usulan_at.required' => 'Pilih tanggal dan jam Seminar Mitra.',
+            'seminar_mitra_usulan_ruang.required' => 'Isi ruang atau link Seminar Mitra.',
+        ]);
+
+        $this->workflow->proposeSeminarMitra($kp, $data['seminar_mitra_usulan_at'], $data['seminar_mitra_usulan_ruang']);
+
+        return redirect()->route('mahasiswa.seminar_revisi')
+            ->with('success', 'Usulan jadwal Seminar Pembimbing Mitra berhasil dikirim.');
+    }
+
+    public function uploadSeminarDokumentasi(Request $request, string $jenis): RedirectResponse
+    {
+        abort_unless(in_array($jenis, ['mitra', 'dosen'], true), 404);
+        $kp = auth()->user()->kpApplication;
+        abort_if(!$kp, 404);
+
+        $request->validate([
+            'dokumentasi' => ['required', 'file', 'extensions:pdf,jpg,jpeg,png,doc,docx', 'max:10240'],
+        ], [
+            'dokumentasi.required' => 'Pilih file dokumentasi seminar (Foto/PDF/DOCX).',
+        ]);
+
+        $this->workflow->uploadSeminarDokumentasi($kp, $jenis, $request->file('dokumentasi'));
+
+        return redirect()->route('mahasiswa.seminar_revisi')
+            ->with('success', 'Dokumentasi seminar berhasil diunggah.');
     }
 
     public function dokumenAkhir(): View

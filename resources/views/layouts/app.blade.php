@@ -35,13 +35,15 @@
       @elseif(auth()->user()->role === 'dosen')
         <a href="{{ route('dosen.dashboard') }}" class="nav-link {{ request()->routeIs('dosen.dashboard') ? 'active' : '' }}">Beranda Dosen</a>
         <a href="{{ route('dosen.logbook') }}" class="nav-link {{ request()->routeIs('dosen.logbook') ? 'active' : '' }}">Review e-Logbook</a>
+        <a href="{{ route('dosen.pengesahan', ['fokus' => 'berkas']) }}" class="nav-link {{ request()->routeIs('dosen.pengesahan') && request('fokus') !== 'laporan' ? 'active' : '' }}">Review Berkas KP (3a–8)</a>
+        <a href="{{ route('dosen.pengesahan', ['fokus' => 'laporan']) }}" class="nav-link {{ request()->routeIs('dosen.pengesahan') && request('fokus') === 'laporan' ? 'active' : '' }}">Review Laporan KP</a>
         <a href="{{ route('dosen.seminar') }}" class="nav-link {{ request()->routeIs('dosen.seminar') ? 'active' : '' }}">Seminar, KP-6b &amp; KP-5</a>
-        <a href="{{ route('dosen.pengesahan') }}" class="nav-link {{ request()->routeIs('dosen.pengesahan') ? 'active' : '' }}">Verifikasi &amp; Pengesahan</a>
       @elseif(auth()->user()->role === 'mitra')
         <a href="{{ route('mitra.dashboard') }}" class="nav-link {{ request()->routeIs('mitra.dashboard') ? 'active' : '' }}">Beranda &amp; Surat Masuk</a>
         <a href="{{ route('mitra.logbook') }}" class="nav-link {{ request()->routeIs('mitra.logbook') ? 'active' : '' }}">Persetujuan Logbook</a>
+        <a href="{{ route('mitra.berkas', ['fokus' => 'berkas']) }}" class="nav-link {{ request()->routeIs('mitra.berkas') && request('fokus') !== 'laporan' ? 'active' : '' }}">Review Berkas KP (3a–8)</a>
+        <a href="{{ route('mitra.berkas', ['fokus' => 'laporan']) }}" class="nav-link {{ request()->routeIs('mitra.berkas') && request('fokus') === 'laporan' ? 'active' : '' }}">Review Laporan KP</a>
         <a href="{{ route('mitra.nilai') }}" class="nav-link {{ request()->routeIs('mitra.nilai') ? 'active' : '' }}">Penilaian Lapangan (KP-6a)</a>
-        <a href="{{ route('mitra.berkas') }}" class="nav-link {{ request()->routeIs('mitra.berkas') ? 'active' : '' }}">Cek Berkas &amp; Laporan KP</a>
       @elseif(auth()->user()->role === 'koordinator')
         <a href="{{ route('koordinator.dashboard') }}" class="nav-link {{ request()->routeIs('koordinator.dashboard') ? 'active' : '' }}">Monitoring KP Terpusat</a>
         <a href="{{ route('koordinator.pengajuan') }}" class="nav-link {{ request()->routeIs('koordinator.pengajuan', 'koordinator.surat') ? 'active' : '' }}">Pengajuan KP Masuk</a>

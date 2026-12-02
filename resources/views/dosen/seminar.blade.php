@@ -17,10 +17,10 @@
         <span class="badge badge-{{ $app->statusMeta()['badge'] }}">{{ $app->statusMeta()['label'] }}</span>
       </div>
 
-      @if($app->status === 'seminar_terjadwal')
+      @if($app->seminar_usulan_at || $app->status === 'seminar_terjadwal')
         <div style="background:var(--surface-alt, #f8fafc);border:1px solid var(--border, #e2e8f0);border-radius:10px;padding:12px 14px;margin-bottom:14px;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-            <strong>Kesepakatan Jadwal Sidang / Seminar</strong>
+            <strong>Kesepakatan Jadwal Sidang / Seminar Dosen</strong>
             <div style="display:flex;gap:6px;">
               <span class="badge badge-{{ $app->seminar_acc_dosen ? 'success' : 'warning' }}">Dosen: {{ $app->seminar_acc_dosen ? 'ACC' : 'Menunggu' }}</span>
               <span class="badge badge-{{ $app->seminar_acc_mitra ? 'success' : 'warning' }}">Mitra: {{ $app->seminar_acc_mitra ? 'ACC' : 'Menunggu' }}</span>
@@ -42,11 +42,15 @@
                 <input type="text" name="seminar_usulan_ruang" class="form-control" value="{{ $app->seminar_usulan_ruang }}" />
               </div>
               <button type="submit" class="btn btn-success btn-sm">{{ $app->seminar_acc_dosen ? 'Perbarui & ACC Jadwal' : 'ACC Jadwal Seminar' }}</button>
+              <button type="submit" formaction="{{ route('dosen.seminar.tolak_jadwal', $app) }}" class="btn btn-danger btn-sm" style="background:#dc2626;color:#fff;border-color:#dc2626;">Tolak / Atur Ulang</button>
             </form>
           @else
             <p style="margin:0;font-size:13px;color:var(--text-muted);">Mahasiswa belum mengajukan usulan jadwal seminar.</p>
           @endif
         </div>
+      @endif
+
+      @if($app->status === 'seminar_terjadwal')
 
         <form method="POST" action="{{ route('dosen.seminar.submit', $app) }}">
           @csrf

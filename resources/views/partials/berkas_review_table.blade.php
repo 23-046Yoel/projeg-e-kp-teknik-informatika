@@ -8,6 +8,7 @@
       </tr>
     </thead>
     <tbody>
+      @if(empty($fokus))
       <tr>
         <td><strong>1. Bukti Syarat SKS</strong></td>
         <td>{{ $app->bukti_sks_nama ?? 'Belum diunggah' }}</td>
@@ -70,6 +71,8 @@
           @endif
         </td>
       </tr>
+      @endif
+      @if(empty($fokus) || $fokus === 'berkas')
       <tr>
         <td><strong>4. Berkas KP (KP-3a s.d. KP-8)</strong></td>
         <td>
@@ -94,6 +97,8 @@
           @endif
         </td>
       </tr>
+      @endif
+      @if(empty($fokus) || $fokus === 'laporan')
       <tr>
         <td><strong>5. Laporan KP</strong></td>
         <td>
@@ -118,6 +123,7 @@
           @endif
         </td>
       </tr>
+      @endif
     </tbody>
   </table>
 </div>

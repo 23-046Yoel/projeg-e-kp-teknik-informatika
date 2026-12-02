@@ -96,12 +96,12 @@
             <input type="date" name="tanggal_selesai" class="form-control" value="{{ old('tanggal_selesai', $kp?->tanggal_selesai?->format('Y-m-d') ?? now()->addDays(60)->format('Y-m-d')) }}" {{ $locked ? 'readonly' : 'required' }} />
           </div>
 
-          <div class="form-section-title">C. Berkas Persyaratan (PDF / JPG / PNG, Maks. 4 MB)</div>
+          <div class="form-section-title">C. Berkas Persyaratan (PDF / JPG / PNG / DOC / DOCX, Maks. 4 MB)</div>
 
           <div class="form-group">
             <label>Bukti Memenuhi Syarat SKS (&ge; 80 SKS / KHS) <span class="req">*</span></label>
             @if(!$locked)
-              <input type="file" name="bukti_sks" class="form-control" accept=".pdf,.jpg,.jpeg,.png" {{ $kp?->bukti_sks_path ? '' : 'required' }} />
+              <input type="file" name="bukti_sks" class="form-control" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" {{ $kp?->bukti_sks_path ? '' : 'required' }} />
             @endif
             <div class="field-hint">
               @if($kp?->bukti_sks_nama)
@@ -117,7 +117,7 @@
           <div class="form-group">
             <label>Surat Konfirmasi Penerimaan Mitra (Opsional)</label>
             @if(!$locked)
-              <input type="file" name="surat_konfirmasi" class="form-control" accept=".pdf,.jpg,.jpeg,.png" />
+              <input type="file" name="surat_konfirmasi" class="form-control" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" />
             @endif
             <div class="field-hint">
               @if($kp?->surat_konfirmasi_nama)

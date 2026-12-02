@@ -29,7 +29,7 @@
         </tr>
       </table>
 
-      @include('partials.berkas_review_table', ['app' => $app])
+      @include('partials.berkas_review_table', ['app' => $app, 'fokus' => request('fokus')])
 
       <div class="flex-row" style="margin-top:14px;align-items:flex-start;flex-wrap:wrap;gap:12px;">
         @if($app->status === 'menunggu_pengesahan')

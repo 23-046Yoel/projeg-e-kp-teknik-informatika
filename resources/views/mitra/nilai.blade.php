@@ -18,7 +18,35 @@
         @endif
       </div>
 
-      @if($app->nilai_lapangan === null)
+      @php
+        $usulanMitraAt = $app->seminar_mitra_usulan_at ?? $app->seminar_usulan_at;
+        $usulanMitraRuang = $app->seminar_mitra_usulan_ruang ?? $app->seminar_usulan_ruang;
+      @endphp
+      @if($usulanMitraAt)
+        <div style="background:var(--surface-alt, #f8fafc);border:1px solid var(--border, #e2e8f0);border-radius:10px;padding:12px 14px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <strong>Usulan Jadwal Seminar Mitra:</strong>
+            {{ $usulanMitraAt->format('d M Y, H:i') }} WIB ({{ $usulanMitraRuang }})
+            <div style="margin-top:4px;display:flex;gap:6px;">
+              <span class="badge badge-{{ $app->seminar_acc_mitra ? 'success' : 'warning' }}">Mitra: {{ $app->seminar_acc_mitra ? 'ACC' : 'Menunggu' }}</span>
+            </div>
+          </div>
+          @if(!$app->seminar_acc_mitra)
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <form method="POST" action="{{ route('mitra.seminar.acc_jadwal', $app) }}">
+                @csrf
+                <button type="submit" class="btn btn-primary btn-sm">ACC Jadwal Seminar</button>
+              </form>
+              <form method="POST" action="{{ route('mitra.seminar.tolak_jadwal', $app) }}">
+                @csrf
+                <button type="submit" class="btn btn-danger btn-sm" style="background:#dc2626;color:#fff;border-color:#dc2626;">Tolak / Atur Ulang</button>
+              </form>
+            </div>
+          @endif
+        </div>
+      @endif
+
+      @if($app->nilai_lapangan === null || $app->seminar_acc_mitra)
         <form method="POST" action="{{ route('mitra.nilai.submit', $app) }}">
           @csrf
           <div class="form-grid">
@@ -45,24 +73,6 @@
         <div class="alert alert-success" style="margin-bottom:0;">
           Nilai Lapangan (KP-6a) sebesar <strong>{{ $app->nilai_lapangan }}</strong> telah direkam pada {{ $app->nilai_lapangan_at?->format('d M Y H:i') }}.
         </div>
-        @if($app->seminar_usulan_at)
-          <div style="background:var(--surface-alt, #f8fafc);border:1px solid var(--border, #e2e8f0);border-radius:10px;padding:12px 14px;margin-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-            <div>
-              <strong>Usulan Jadwal Seminar Mahasiswa:</strong>
-              {{ $app->seminar_usulan_at->format('d M Y, H:i') }} WIB ({{ $app->seminar_usulan_ruang }})
-              <div style="margin-top:4px;display:flex;gap:6px;">
-                <span class="badge badge-{{ $app->seminar_acc_dosen ? 'success' : 'warning' }}">Dosen: {{ $app->seminar_acc_dosen ? 'ACC' : 'Menunggu' }}</span>
-                <span class="badge badge-{{ $app->seminar_acc_mitra ? 'success' : 'warning' }}">Mitra: {{ $app->seminar_acc_mitra ? 'ACC' : 'Menunggu' }}</span>
-              </div>
-            </div>
-            @if(!$app->seminar_acc_mitra)
-              <form method="POST" action="{{ route('mitra.seminar.acc_jadwal', $app) }}">
-                @csrf
-                <button type="submit" class="btn btn-primary btn-sm">ACC Jadwal Seminar</button>
-              </form>
-            @endif
-          </div>
-        @endif
       @endif
     </div>
   @empty
