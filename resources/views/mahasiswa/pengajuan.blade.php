@@ -114,22 +114,6 @@
               @endif
             </div>
           </div>
-          <div class="form-group">
-            <label>Surat Konfirmasi Penerimaan Mitra (Opsional)</label>
-            @if(!$locked)
-              <input type="file" name="surat_konfirmasi" class="form-control" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" />
-            @endif
-            <div class="field-hint">
-              @if($kp?->surat_konfirmasi_nama)
-                Terunggah: <strong>{{ $kp->surat_konfirmasi_nama }}</strong>
-                @if($kp->surat_konfirmasi_path)
-                  &bull; <a href="{{ route('dokumen.lampiran', [$kp, 'surat-mitra']) }}" target="_blank">Preview File</a>
-                @endif
-              @else
-                Unggah jika sudah memperoleh surat balasan resmi dari perusahaan.
-              @endif
-            </div>
-          </div>
         </div>
 
         <div style="margin-top:16px;">

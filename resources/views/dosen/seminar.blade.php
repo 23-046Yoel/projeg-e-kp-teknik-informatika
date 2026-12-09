@@ -56,20 +56,20 @@
           @csrf
           <div class="form-grid">
             <div class="form-group">
-              <label>Nilai Penguasaan Materi (0–100) <span class="req">*</span></label>
-              <input type="number" name="materi" min="0" max="100" value="88" class="form-control" required />
+              <label>Kemampuan Menyelesaikan Tugas — Bobot 35% (0–100) <span class="req">*</span></label>
+              <input type="number" name="tugas" min="0" max="100" value="88" class="form-control" required />
             </div>
             <div class="form-group">
-              <label>Nilai Sistematika Laporan (0–100) <span class="req">*</span></label>
-              <input type="number" name="sistematika" min="0" max="100" value="86" class="form-control" required />
+              <label>Tingkah Laku / Sikap — Bobot 25% (0–100) <span class="req">*</span></label>
+              <input type="number" name="sikap" min="0" max="100" value="90" class="form-control" required />
             </div>
             <div class="form-group">
-              <label>Nilai Presentasi &amp; Demo Sistem (0–100) <span class="req">*</span></label>
-              <input type="number" name="presentasi" min="0" max="100" value="90" class="form-control" required />
+              <label>Kedisiplinan — Bobot 20% (0–100) <span class="req">*</span></label>
+              <input type="number" name="disiplin" min="0" max="100" value="88" class="form-control" required />
             </div>
             <div class="form-group">
-              <label>Nilai Tanya Jawab (0–100) <span class="req">*</span></label>
-              <input type="number" name="tanya_jawab" min="0" max="100" value="87" class="form-control" required />
+              <label>Laporan — Bobot 20% (0–100) <span class="req">*</span></label>
+              <input type="number" name="laporan" min="0" max="100" value="86" class="form-control" required />
             </div>
             <div class="form-group full">
               <label>Hasil Ujian Seminar <span class="req">*</span></label>

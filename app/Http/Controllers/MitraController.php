@@ -84,13 +84,19 @@ class MitraController extends Controller
         abort_if($kp->mitra_id !== auth()->id(), 403);
 
         $data = $request->validate([
+            'tugas' => ['required', 'integer', 'min:0', 'max:100'],
+            'sikap' => ['required', 'integer', 'min:0', 'max:100'],
             'disiplin' => ['required', 'integer', 'min:0', 'max:100'],
-            'teknis' => ['required', 'integer', 'min:0', 'max:100'],
-            'kerjasama' => ['required', 'integer', 'min:0', 'max:100'],
-            'tanggung_jawab' => ['required', 'integer', 'min:0', 'max:100'],
+            'laporan' => ['required', 'integer', 'min:0', 'max:100'],
         ]);
 
-        $rata = round(collect($data)->avg(), 2);
+        $rata = round(
+            ($data['tugas'] * 0.35) +
+            ($data['sikap'] * 0.25) +
+            ($data['disiplin'] * 0.20) +
+            ($data['laporan'] * 0.20),
+            2
+        );
         $kp->update([
             'nilai_lapangan' => $rata,
             'nilai_lapangan_rincian' => array_map('intval', $data),

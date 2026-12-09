@@ -32,6 +32,7 @@
         </table>
 
         <div class="flex-row" style="margin-top:16px;">
+          <a href="{{ route('dokumen.nilai_kp6', $kp) }}" class="btn btn-primary" target="_blank">Download Nilai (KP-6a &amp; KP-6b)</a>
           <a href="{{ route('dokumen.edossier', $kp) }}" class="btn btn-primary">Lihat Bundel e-Dossier (QR)</a>
           <a href="{{ route('dokumen.kuitansi', $kp) }}" class="btn btn-success">Cetak / Unduh e-Kuitansi KP-7</a>
           <a href="{{ route('dokumen.laporan', $kp) }}" class="btn btn-outline">Unduh Laporan PDF</a>

@@ -10,6 +10,12 @@
     </div>
     @if($kp && $kp->canDownloadTemplates())
       <span class="badge badge-success">Sudah Terbuka</span>
+        <div>
+          <strong>3. Template Penilaian KP (KP-6a Mitra &amp; KP-6b Dosen)</strong><br>
+          <small style="color:var(--text-soft);">Format rubrik penilaian standar Pembimbing Lapangan (40%) &amp; Dosen Pembimbing (60%).</small>
+        </div>
+        <a href="{{ route('mahasiswa.template.download', 'berkas-kp') }}" class="btn btn-outline btn-sm">Unduh Template Penilaian</a>
+      </div>
     @else
       <span class="badge badge-muted">Terkunci Sebelum Disetujui</span>
     @endif

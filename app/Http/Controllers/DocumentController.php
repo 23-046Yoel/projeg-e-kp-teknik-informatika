@@ -60,6 +60,15 @@ class DocumentController extends Controller
         return view('documents.kuitansi', compact('kp'));
     }
 
+    public function nilaiKp6(KpApplication $kp): View
+    {
+        $this->authorizeAccess($kp);
+        abort_if($kp->nilai_lapangan === null && $kp->nilai_seminar === null, 404, 'Nilai KP-6a / KP-6b belum tersedia.');
+        $kp->load(['mahasiswa', 'dosen', 'mitra', 'koordinator']);
+
+        return view('documents.nilai_kp6', compact('kp'));
+    }
+
     public function downloadLaporan(KpApplication $kp): Response
     {
         $this->authorizeAccess($kp);

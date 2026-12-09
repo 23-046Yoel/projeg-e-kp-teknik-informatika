@@ -13,6 +13,26 @@
 @endsection
 
 @section('content')
+  @if(($stats['menunggu_surat'] ?? 0) > 0)
+    <div id="kpNotifPopup" style="position:fixed;inset:0;background:rgba(15,23,42,0.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;">
+      <div style="background:#fff;border-radius:12px;max-width:440px;width:100%;padding:22px;box-shadow:0 20px 40px rgba(0,0,0,0.2);">
+        <h3 style="margin:0 0 8px;color:#0f172a;">Notifikasi Pendaftar KP Baru</h3>
+        <p style="margin:0 0 16px;color:#334155;font-size:14px;">
+          Terdapat <strong>{{ $stats['menunggu_surat'] }}</strong> mahasiswa yang baru mendaftar KP dan menunggu validasi serta penerbitan Surat Pengantar (durasi maks. 1 minggu).
+        </p>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('kpNotifPopup').style.display='none'">Tutup</button>
+          <a href="{{ route('koordinator.pengajuan') }}" class="btn btn-primary btn-sm">Lihat Pengajuan Masuk &rarr;</a>
+        </div>
+      </div>
+    </div>
+    <div class="alert alert-warning" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <div>
+        <strong>Notifikasi Pendaftar KP Baru:</strong> Terdapat <strong>{{ $stats['menunggu_surat'] }}</strong> pengajuan KP menunggu validasi &amp; penerbitan Surat Pengantar (durasi maksimal 1 minggu).
+      </div>
+      <a href="{{ route('koordinator.pengajuan') }}" class="btn btn-primary btn-sm">Lihat Pengajuan Masuk &rarr;</a>
+    </div>
+  @endif
   <div class="guide-banner">
     <div>
       <div class="guide-banner-title">Ringkasan Alur Koordinator KP</div>

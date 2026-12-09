@@ -46,7 +46,7 @@
     </div>
 
     <details class="demo-drawer">
-      <summary>Akses Cepat Pengujian Sistem (4 POV &mdash; Sandi: password123)</summary>
+      <summary>Akses Cepat Pengujian Sistem (3 POV &mdash; Sandi: password123)</summary>
       <table class="demo-table">
         @foreach($demoUsers as $u)
           <tr>

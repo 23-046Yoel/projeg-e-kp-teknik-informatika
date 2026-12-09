@@ -57,6 +57,7 @@ class User extends Authenticatable
             'dosen' => 'Dosen Pembimbing & Penguji',
             'mitra' => 'Pembimbing Lapangan (Mitra)',
             'koordinator' => 'Koordinator KP',
+            'tu' => 'Tata Usaha (TU) Prodi',
             default => ucfirst($this->role),
         };
     }
@@ -73,6 +74,7 @@ class User extends Authenticatable
             'dosen' => route('dosen.dashboard'),
             'mitra' => route('mitra.dashboard'),
             'koordinator' => route('koordinator.dashboard'),
+            'tu' => route('tu.dashboard'),
             default => route('login'),
         };
     }

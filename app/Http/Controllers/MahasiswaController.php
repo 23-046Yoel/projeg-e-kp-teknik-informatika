@@ -224,6 +224,40 @@ class MahasiswaController extends Controller
             ->with('success', 'Dokumentasi seminar berhasil diunggah.');
     }
 
+    public function suratBalasan(): View
+    {
+        $user = auth()->user();
+        $kp = $user->kpApplication;
+
+        return view('mahasiswa.surat_balasan', compact('user', 'kp'));
+    }
+
+    public function updateSuratBalasan(Request $request): RedirectResponse
+    {
+        $kp = auth()->user()->kpApplication;
+        abort_if(!$kp, 404);
+
+        $data = $request->validate([
+            'surat_balasan_status' => ['required', 'in:diterima,ditolak'],
+            'surat_balasan_catatan' => ['nullable', 'string', 'max:500'],
+        ]);
+
+        $isDitolak = $data['surat_balasan_status'] === 'ditolak';
+
+        $kp->update([
+            'surat_balasan_status' => $data['surat_balasan_status'],
+            'surat_balasan_catatan' => $data['surat_balasan_catatan'] ?? null,
+            'batas_surat_at' => $isDitolak ? now()->addDays(3) : $kp->batas_surat_at,
+        ]);
+
+        $label = $isDitolak
+            ? 'DITOLAK oleh Instansi — diberikan jeda 3 hari (' . now()->addDays(3)->format('d M Y') . ') sebelum mengajukan ulang'
+            : 'DITERIMA oleh Instansi — siap diproses Surat Pengantar KP';
+
+        return redirect()->route('mahasiswa.pengajuan')
+            ->with('success', "Status Surat Balasan Instansi (50:50) diperbarui: {$label}.");
+    }
+
     public function dokumenAkhir(): View
     {
         $user = auth()->user();

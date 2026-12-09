@@ -6,6 +6,7 @@ use App\Http\Controllers\DosenController;
 use App\Http\Controllers\KoordinatorController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\MitraController;
+use App\Http\Controllers\TuController;
 use Illuminate\Support\Facades\Route;
 
 // Public & Auth Routes
@@ -30,6 +31,7 @@ Route::middleware('auth')->prefix('dokumen')->name('dokumen.')->group(function (
     Route::get('/berita-acara/{kp}', [DocumentController::class, 'beritaAcara'])->name('berita_acara');
     Route::get('/e-dossier/{kp}', [DocumentController::class, 'edossier'])->name('edossier');
     Route::get('/e-kuitansi/{kp}', [DocumentController::class, 'kuitansi'])->name('kuitansi');
+    Route::get('/nilai-kp6/{kp}', [DocumentController::class, 'nilaiKp6'])->name('nilai_kp6');
     Route::get('/laporan/{kp}', [DocumentController::class, 'downloadLaporan'])->name('laporan');
     Route::get('/lampiran/{kp}/{jenis}', [DocumentController::class, 'viewLampiran'])->name('lampiran');
     Route::get('/logbook-file/{logbook}', [DocumentController::class, 'viewLogbookFile'])->name('logbook_file');
@@ -40,6 +42,8 @@ Route::middleware(['auth', 'role:mahasiswa'])->prefix('mahasiswa')->name('mahasi
     Route::get('/dashboard', [MahasiswaController::class, 'dashboard'])->name('dashboard');
     Route::get('/pengajuan', [MahasiswaController::class, 'pengajuan'])->name('pengajuan');
     Route::post('/pengajuan', [MahasiswaController::class, 'storePengajuan'])->name('pengajuan.store');
+    Route::get('/surat-balasan', [MahasiswaController::class, 'suratBalasan'])->name('surat_balasan');
+    Route::post('/surat-balasan', [MahasiswaController::class, 'updateSuratBalasan'])->name('surat_balasan.update');
     Route::get('/logbook', [MahasiswaController::class, 'logbook'])->name('logbook');
     Route::post('/logbook', [MahasiswaController::class, 'storeLogbook'])->name('logbook.store');
     Route::get('/seminar-revisi', [MahasiswaController::class, 'seminarRevisi'])->name('seminar_revisi');
@@ -93,4 +97,10 @@ Route::middleware(['auth', 'role:koordinator'])->prefix('koordinator')->name('ko
     Route::get('/berkas-template', [KoordinatorController::class, 'templates'])->name('templates');
     Route::post('/berkas-template/{template}', [KoordinatorController::class, 'updateTemplate'])->name('templates.update');
     Route::post('/pengaturan-periode', [KoordinatorController::class, 'updateSettings'])->name('settings.update');
+});
+
+// POV 5: Tata Usaha (TU) Prodi
+Route::middleware(['auth', 'role:tu'])->prefix('tu')->name('tu.')->group(function () {
+    Route::get('/dashboard', [TuController::class, 'dashboard'])->name('dashboard');
+    Route::post('/surat/{kp}/approve', [TuController::class, 'approveSurat'])->name('surat.approve');
 });

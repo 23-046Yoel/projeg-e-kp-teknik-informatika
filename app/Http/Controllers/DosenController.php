@@ -89,10 +89,10 @@ class DosenController extends Controller
         $adaRevisi = $request->input('ada_revisi', '1') === '1';
 
         $data = $request->validate([
-            'materi' => ['required', 'integer', 'min:0', 'max:100'],
-            'sistematika' => ['required', 'integer', 'min:0', 'max:100'],
-            'presentasi' => ['required', 'integer', 'min:0', 'max:100'],
-            'tanya_jawab' => ['required', 'integer', 'min:0', 'max:100'],
+            'tugas' => ['required', 'integer', 'min:0', 'max:100'],
+            'sikap' => ['required', 'integer', 'min:0', 'max:100'],
+            'disiplin' => ['required', 'integer', 'min:0', 'max:100'],
+            'laporan' => ['required', 'integer', 'min:0', 'max:100'],
             'ada_revisi' => ['nullable', 'in:0,1'],
             'catatan_revisi' => [$adaRevisi ? 'required' : 'nullable', 'string', $adaRevisi ? 'min:5' : 'max:500'],
         ]);
@@ -101,10 +101,10 @@ class DosenController extends Controller
             $kp,
             auth()->user(),
             [
-                'materi' => (int) $data['materi'],
-                'sistematika' => (int) $data['sistematika'],
-                'presentasi' => (int) $data['presentasi'],
-                'tanya_jawab' => (int) $data['tanya_jawab'],
+                'tugas' => (int) $data['tugas'],
+                'sikap' => (int) $data['sikap'],
+                'disiplin' => (int) $data['disiplin'],
+                'laporan' => (int) $data['laporan'],
             ],
             $data['catatan_revisi'] ?? null,
             $adaRevisi

@@ -28,7 +28,8 @@
       <div class="nav-section">Navigasi</div>
       @if(auth()->user()->role === 'mahasiswa')
         <a href="{{ route('mahasiswa.dashboard') }}" class="nav-link {{ request()->routeIs('mahasiswa.dashboard') ? 'active' : '' }}">Ringkasan Progres</a>
-        <a href="{{ route('mahasiswa.pengajuan') }}" class="nav-link {{ request()->routeIs('mahasiswa.pengajuan') ? 'active' : '' }}">Pengajuan &amp; Surat KP</a>
+        <a href="{{ route('mahasiswa.pengajuan') }}" class="nav-link {{ request()->routeIs('mahasiswa.pengajuan') ? 'active' : '' }}">1. Minta Surat Pengantar (TU)</a>
+        <a href="{{ route('mahasiswa.surat_balasan') }}" class="nav-link {{ request()->routeIs('mahasiswa.surat_balasan') ? 'active' : '' }}">2. Balasan Mitra &amp; Ajukan Koordinator</a>
         <a href="{{ route('mahasiswa.logbook') }}" class="nav-link {{ request()->routeIs('mahasiswa.logbook') ? 'active' : '' }}">e-Logbook Bimbingan</a>
         <a href="{{ route('mahasiswa.seminar_revisi') }}" class="nav-link {{ request()->routeIs('mahasiswa.seminar_revisi') ? 'active' : '' }}">Seminar &amp; Upload Final</a>
         <a href="{{ route('mahasiswa.dokumen_akhir') }}" class="nav-link {{ request()->routeIs('mahasiswa.dokumen_akhir') ? 'active' : '' }}">e-Dossier &amp; KP-7</a>
@@ -49,6 +50,8 @@
         <a href="{{ route('koordinator.pengajuan') }}" class="nav-link {{ request()->routeIs('koordinator.pengajuan', 'koordinator.surat') ? 'active' : '' }}">Pengajuan KP Masuk</a>
         <a href="{{ route('koordinator.acc') }}" class="nav-link {{ request()->routeIs('koordinator.acc') ? 'active' : '' }}">Mahasiswa Sudah Di-ACC KP</a>
         <a href="{{ route('koordinator.templates') }}" class="nav-link {{ request()->routeIs('koordinator.templates') ? 'active' : '' }}">Berkas, Template &amp; Periode</a>
+      @elseif(auth()->user()->role === 'tu')
+        <a href="{{ route('tu.dashboard') }}" class="nav-link {{ request()->routeIs('tu.dashboard') ? 'active' : '' }}">Dashboard TU (Surat Pengantar)</a>
       @endif
 
       <div class="nav-section">Verifikasi</div>

@@ -3,7 +3,42 @@
 @section('heading', 'Dashboard Dosen Pembimbing & Penguji')
 @section('subheading', 'Pantau antrean e-Approval logbook, seminar KP terjadwal, dan e-Sign Lembar Pengesahan')
 
+@section('topbar_actions')
+  @php
+    $pendaftarBaruTop = $applications->where('status', 'menunggu_surat')->count();
+    $sudahAccTop = $applications->whereNotIn('status', ['menunggu_surat', 'ditolak_sks'])->count();
+  @endphp
+  <a href="{{ route('dosen.logbook') }}" class="btn btn-primary btn-sm">
+    Pengajuan Masuk ({{ $pendaftarBaruTop }})
+  </a>
+  <a href="{{ route('dosen.seminar') }}" class="btn btn-outline btn-sm">
+    Sudah Di-ACC ({{ $sudahAccTop }})
+  </a>
+@endsection
+
 @section('content')
+  @php
+    $pendaftarBaru = $applications->where('status', 'menunggu_surat')->count();
+  @endphp
+  @if($pendaftarBaru > 0)
+    <div id="kpNotifPopupDosen" style="position:fixed;inset:0;background:rgba(15,23,42,0.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;">
+      <div style="background:#fff;border-radius:12px;max-width:440px;width:100%;padding:22px;box-shadow:0 20px 40px rgba(0,0,0,0.2);">
+        <h3 style="margin:0 0 8px;color:#0f172a;">Notifikasi Pendaftar KP Baru</h3>
+        <p style="margin:0 0 16px;color:#334155;font-size:14px;">
+          Ada <strong>{{ $pendaftarBaru }}</strong> mahasiswa bimbingan Anda yang baru mendaftar KP dan sedang menunggu validasi Koordinator KP.
+        </p>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('kpNotifPopupDosen').style.display='none'">Mengerti</button>
+        </div>
+      </div>
+    </div>
+    <div class="alert alert-warning" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <div>
+        <strong>Notifikasi Pendaftar KP Baru:</strong> Ada <strong>{{ $pendaftarBaru }}</strong> mahasiswa bimbingan yang baru mendaftar KP dan sedang menunggu validasi Koordinator KP.
+      </div>
+    </div>
+  @endif
+
   <div class="guide-banner">
     <div>
       <div class="guide-banner-title">Tugas Dosen Pembimbing &amp; Penguji</div>

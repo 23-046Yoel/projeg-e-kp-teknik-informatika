@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Mail\KoordinatorPengajuanMail;
 use App\Mail\MitraUndanganMail;
 use App\Models\AutomationLog;
 use App\Models\KpApplication;
@@ -83,6 +84,8 @@ class KpWorkflowService
             'bukti_sks_nama' => $sksName,
             'sks_tervalidasi' => $sks,
             'status' => 'menunggu_surat',
+            'batas_surat_at' => now()->addDays(7),
+            'surat_balasan_status' => 'menunggu',
             'catatan_validasi' => 'Berkas pengajuan & lampiran bukti SKS telah dikirim untuk diverifikasi oleh Koordinator KP.',
         ];
 
@@ -95,6 +98,21 @@ class KpWorkflowService
             "{$mahasiswa->name} ({$mahasiswa->identifier}) mengunggah bukti SKS (" . ($sksName ?? '-') . ") dan surat mitra (" . ($fileName ?? '-') . ") untuk diperiksa Koordinator KP.",
             'success'
         );
+
+        $koordinatorEmail = User::where('role', 'koordinator')->value('email');
+        $dosenEmail = $kp->dosen?->email ?? User::where('role', 'dosen')->value('email');
+        $tuEmail = User::where('role', 'tu')->value('email');
+        $notifyEmails = array_values(array_unique(array_filter([$koordinatorEmail, $dosenEmail, $tuEmail])));
+
+        if (!empty($notifyEmails) && config('mail.mailers.smtp.username') && config('mail.mailers.smtp.password')) {
+            try {
+                foreach ($notifyEmails as $targetEmail) {
+                    Mail::to($targetEmail)->send(new KoordinatorPengajuanMail($kp->fresh(['mahasiswa'])));
+                }
+            } catch (\Throwable $e) {
+                // Jangan gagalkan pengajuan jika SMTP sedang offline
+            }
+        }
 
         return $kp->fresh();
     }
@@ -283,7 +301,15 @@ class KpWorkflowService
      */
     public function submitSeminarAndSignBeritaAcara(KpApplication $kp, User $dosen, array $rincian, ?string $catatanRevisi = null, bool $adaRevisi = true): KpApplication
     {
-        $rata = round(collect($rincian)->avg(), 2);
+        $rata = isset($rincian['tugas'], $rincian['sikap'], $rincian['disiplin'], $rincian['laporan'])
+            ? round(
+                ($rincian['tugas'] * 0.35) +
+                ($rincian['sikap'] * 0.25) +
+                ($rincian['disiplin'] * 0.20) +
+                ($rincian['laporan'] * 0.20),
+                2
+            )
+            : round(collect($rincian)->avg(), 2);
         $now = now();
         $nomorBa = sprintf('BA-KP5/%03d/IF-UTM/%s', $kp->id + 40, $now->format('Y'));
         $qrBa = 'QR-KP5-' . strtoupper(Str::random(8)) . '-' . $kp->id;

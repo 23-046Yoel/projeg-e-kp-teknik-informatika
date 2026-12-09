@@ -51,20 +51,20 @@
           @csrf
           <div class="form-grid">
             <div class="form-group">
-              <label>Kedisiplinan &amp; Etika Kerja (0–100) <span class="req">*</span></label>
+              <label>Kemampuan Menyelesaikan Tugas — Bobot 35% (0–100) <span class="req">*</span></label>
+              <input type="number" name="tugas" min="0" max="100" value="90" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label>Tingkah Laku / Sikap — Bobot 25% (0–100) <span class="req">*</span></label>
+              <input type="number" name="sikap" min="0" max="100" value="90" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label>Kedisiplinan — Bobot 20% (0–100) <span class="req">*</span></label>
               <input type="number" name="disiplin" min="0" max="100" value="90" class="form-control" required />
             </div>
             <div class="form-group">
-              <label>Kemampuan Teknis / Implementasi (0–100) <span class="req">*</span></label>
-              <input type="number" name="teknis" min="0" max="100" value="88" class="form-control" required />
-            </div>
-            <div class="form-group">
-              <label>Kerja Sama Tim (0–100) <span class="req">*</span></label>
-              <input type="number" name="kerjasama" min="0" max="100" value="90" class="form-control" required />
-            </div>
-            <div class="form-group">
-              <label>Tanggung Jawab &amp; Penyelesaian Tugas (0–100) <span class="req">*</span></label>
-              <input type="number" name="tanggung_jawab" min="0" max="100" value="92" class="form-control" required />
+              <label>Laporan — Bobot 20% (0–100) <span class="req">*</span></label>
+              <input type="number" name="laporan" min="0" max="100" value="88" class="form-control" required />
             </div>
           </div>
           <button type="submit" class="btn btn-success">Simpan Nilai Lapangan (KP-6a) &amp; Cek Kelayakan Seminar</button>

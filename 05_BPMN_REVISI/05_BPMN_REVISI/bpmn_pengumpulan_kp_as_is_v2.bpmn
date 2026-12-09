@@ -1,0 +1,555 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  id="Definitions_KP_AsIs_V2"
+                  targetNamespace="http://bpmn.io/schema/bpmn"
+                  exporter="Bizagi Process Modeler / Standard BPMN 2.0"
+                  exporterVersion="5.0.0">
+  <bpmn:collaboration id="Collaboration_KP_AsIs_V2">
+    <bpmn:participant id="Participant_KP_AsIs_V2" name="Proses Pelaksanaan dan Pengumpulan Kerja Praktik (As-Is V2 — Kata Kerja+Benda &amp; Gateway Lengkap)" processRef="Process_KP_AsIs_V2" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_KP_AsIs_V2" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_KP_AsIs_V2">
+      <bpmn:lane id="Lane_AsIs_Mhs" name="Mahasiswa Teknik Informatika">
+        <bpmn:flowNodeRef>Start_AsIs</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AsIs_01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AsIs_02</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AsIs_05</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AsIs_07</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_AsIs_SplitBimb</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_AsIs_JoinSem</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AsIs_11</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AsIs_16</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_AsIs_SplitKumpul</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AsIs_19A</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AsIs_19B</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_AsIs</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_AsIs_Dosen" name="Dosen Pembimbing dan Penguji">
+        <bpmn:flowNodeRef>Task_AsIs_10</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AsIs_14</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AsIs_15</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AsIs_17</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_AsIs_Revisi</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AsIs_18</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_AsIs_Koor" name="Koordinator KP dan Tata Usaha Prodi">
+        <bpmn:flowNodeRef>Task_AsIs_03</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_AsIs_SKS</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AsIs_TolakSKS</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AsIs_04</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AsIs_12</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_AsIs_BerkasSem</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AsIs_KembaliSem</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AsIs_13</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_AsIs_JoinKumpul</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AsIs_22</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AsIs_23</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_AsIs_Mitra" name="Instansi Mitra Industri">
+        <bpmn:flowNodeRef>Task_AsIs_06</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AsIs_08</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AsIs_09</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_AsIs_HIMA" name="Pengurus / Tim HIMA">
+        <bpmn:flowNodeRef>Task_AsIs_20</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AsIs_21</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_AsIs" name="Mulai Pengajuan KP">
+      <bpmn:outgoing>F_AI_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Task_AsIs_01" name="Cetak Transkrip Nilai">
+      <bpmn:incoming>F_AI_1</bpmn:incoming>
+      <bpmn:incoming>F_AI_LoopSKS</bpmn:incoming>
+      <bpmn:outgoing>F_AI_2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_AsIs_02" name="Ajukan Usulan KP">
+      <bpmn:incoming>F_AI_2</bpmn:incoming>
+      <bpmn:outgoing>F_AI_3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_AsIs_03" name="Verifikasi Syarat SKS">
+      <bpmn:incoming>F_AI_3</bpmn:incoming>
+      <bpmn:outgoing>F_AI_4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="GW_AsIs_SKS" name="SKS &gt;= 80?">
+      <bpmn:incoming>F_AI_4</bpmn:incoming>
+      <bpmn:outgoing>F_AI_SKS_Ya</bpmn:outgoing>
+      <bpmn:outgoing>F_AI_SKS_Tdk</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Task_AsIs_TolakSKS" name="Tolak Usulan KP">
+      <bpmn:incoming>F_AI_SKS_Tdk</bpmn:incoming>
+      <bpmn:outgoing>F_AI_LoopSKS</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_AsIs_04" name="Terbitkan Surat Pengantar">
+      <bpmn:incoming>F_AI_SKS_Ya</bpmn:incoming>
+      <bpmn:outgoing>F_AI_5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_AsIs_05" name="Antar Surat Pengantar">
+      <bpmn:incoming>F_AI_5</bpmn:incoming>
+      <bpmn:outgoing>F_AI_6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_AsIs_06" name="Terbitkan Surat Balasan">
+      <bpmn:incoming>F_AI_6</bpmn:incoming>
+      <bpmn:outgoing>F_AI_7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_AsIs_07" name="Laksanakan Kerja Praktik">
+      <bpmn:incoming>F_AI_7</bpmn:incoming>
+      <bpmn:outgoing>F_AI_8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:parallelGateway id="GW_AsIs_SplitBimb" name="Mulai Bimbingan Paralel">
+      <bpmn:incoming>F_AI_8</bpmn:incoming>
+      <bpmn:outgoing>F_AI_9a</bpmn:outgoing>
+      <bpmn:outgoing>F_AI_9b</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:task id="Task_AsIs_08" name="Bimbing Kerja Lapangan">
+      <bpmn:incoming>F_AI_9a</bpmn:incoming>
+      <bpmn:outgoing>F_AI_10</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_AsIs_09" name="Isi Nilai Lapangan (KP-6a)">
+      <bpmn:incoming>F_AI_10</bpmn:incoming>
+      <bpmn:outgoing>F_AI_11a</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_AsIs_10" name="Bimbing Penulisan Laporan">
+      <bpmn:incoming>F_AI_9b</bpmn:incoming>
+      <bpmn:outgoing>F_AI_11b</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:parallelGateway id="GW_AsIs_JoinSem" name="Gabung Syarat Seminar">
+      <bpmn:incoming>F_AI_11a</bpmn:incoming>
+      <bpmn:incoming>F_AI_11b</bpmn:incoming>
+      <bpmn:outgoing>F_AI_12</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:task id="Task_AsIs_11" name="Ajukan Seminar KP">
+      <bpmn:incoming>F_AI_12</bpmn:incoming>
+      <bpmn:incoming>F_AI_LoopSem</bpmn:incoming>
+      <bpmn:outgoing>F_AI_13</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_AsIs_12" name="Verifikasi Berkas Seminar">
+      <bpmn:incoming>F_AI_13</bpmn:incoming>
+      <bpmn:outgoing>F_AI_14</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="GW_AsIs_BerkasSem" name="Berkas Lengkap?">
+      <bpmn:incoming>F_AI_14</bpmn:incoming>
+      <bpmn:outgoing>F_AI_Sem_Ya</bpmn:outgoing>
+      <bpmn:outgoing>F_AI_Sem_Tdk</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Task_AsIs_KembaliSem" name="Kembalikan Berkas Seminar">
+      <bpmn:incoming>F_AI_Sem_Tdk</bpmn:incoming>
+      <bpmn:outgoing>F_AI_LoopSem</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_AsIs_13" name="Jadwalkan Seminar KP">
+      <bpmn:incoming>F_AI_Sem_Ya</bpmn:incoming>
+      <bpmn:outgoing>F_AI_15</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_AsIs_14" name="Uji Seminar KP">
+      <bpmn:incoming>F_AI_15</bpmn:incoming>
+      <bpmn:outgoing>F_AI_16</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_AsIs_15" name="Isi Berita Acara (KP-5)">
+      <bpmn:incoming>F_AI_16</bpmn:incoming>
+      <bpmn:outgoing>F_AI_17</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_AsIs_16" name="Perbaiki Laporan KP">
+      <bpmn:incoming>F_AI_17</bpmn:incoming>
+      <bpmn:incoming>F_AI_Rev_Tdk</bpmn:incoming>
+      <bpmn:outgoing>F_AI_18</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_AsIs_17" name="Periksa Hasil Revisi">
+      <bpmn:incoming>F_AI_18</bpmn:incoming>
+      <bpmn:outgoing>F_AI_19</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="GW_AsIs_Revisi" name="Revisi Disetujui?">
+      <bpmn:incoming>F_AI_19</bpmn:incoming>
+      <bpmn:outgoing>F_AI_Rev_Ya</bpmn:outgoing>
+      <bpmn:outgoing>F_AI_Rev_Tdk</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Task_AsIs_18" name="Sahkan Lembar Pengesahan">
+      <bpmn:incoming>F_AI_Rev_Ya</bpmn:incoming>
+      <bpmn:outgoing>F_AI_20</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:parallelGateway id="GW_AsIs_SplitKumpul" name="Bagi Jalur Pengumpulan">
+      <bpmn:incoming>F_AI_20</bpmn:incoming>
+      <bpmn:outgoing>F_AI_SplitA</bpmn:outgoing>
+      <bpmn:outgoing>F_AI_SplitB</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:task id="Task_AsIs_19A" name="Unggah Berkas Google Form">
+      <bpmn:incoming>F_AI_SplitA</bpmn:incoming>
+      <bpmn:outgoing>F_AI_JoinA</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_AsIs_19B" name="Serahkan Berkas ke HIMA">
+      <bpmn:incoming>F_AI_SplitB</bpmn:incoming>
+      <bpmn:outgoing>F_AI_21</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_AsIs_20" name="Periksa Berkas Fisik">
+      <bpmn:incoming>F_AI_21</bpmn:incoming>
+      <bpmn:outgoing>F_AI_22</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_AsIs_21" name="Serahkan Berkas ke Koordinator">
+      <bpmn:incoming>F_AI_22</bpmn:incoming>
+      <bpmn:outgoing>F_AI_JoinB</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:parallelGateway id="GW_AsIs_JoinKumpul" name="Gabung Data Pengumpulan">
+      <bpmn:incoming>F_AI_JoinA</bpmn:incoming>
+      <bpmn:incoming>F_AI_JoinB</bpmn:incoming>
+      <bpmn:outgoing>F_AI_23</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:task id="Task_AsIs_22" name="Rekonsiliasi Data Nilai">
+      <bpmn:incoming>F_AI_23</bpmn:incoming>
+      <bpmn:outgoing>F_AI_24</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_AsIs_23" name="Input Nilai SIAKAD">
+      <bpmn:incoming>F_AI_24</bpmn:incoming>
+      <bpmn:outgoing>F_AI_25</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_AsIs" name="Selesai Pengumpulan KP">
+      <bpmn:incoming>F_AI_25</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F_AI_1" sourceRef="Start_AsIs" targetRef="Task_AsIs_01" />
+    <bpmn:sequenceFlow id="F_AI_2" sourceRef="Task_AsIs_01" targetRef="Task_AsIs_02" />
+    <bpmn:sequenceFlow id="F_AI_3" sourceRef="Task_AsIs_02" targetRef="Task_AsIs_03" />
+    <bpmn:sequenceFlow id="F_AI_4" sourceRef="Task_AsIs_03" targetRef="GW_AsIs_SKS" />
+    <bpmn:sequenceFlow id="F_AI_SKS_Ya" name="Ya (&gt;= 80 SKS)" sourceRef="GW_AsIs_SKS" targetRef="Task_AsIs_04" />
+    <bpmn:sequenceFlow id="F_AI_SKS_Tdk" name="Belum Cukup" sourceRef="GW_AsIs_SKS" targetRef="Task_AsIs_TolakSKS" />
+    <bpmn:sequenceFlow id="F_AI_LoopSKS" sourceRef="Task_AsIs_TolakSKS" targetRef="Task_AsIs_01" />
+    <bpmn:sequenceFlow id="F_AI_5" sourceRef="Task_AsIs_04" targetRef="Task_AsIs_05" />
+    <bpmn:sequenceFlow id="F_AI_6" sourceRef="Task_AsIs_05" targetRef="Task_AsIs_06" />
+    <bpmn:sequenceFlow id="F_AI_7" sourceRef="Task_AsIs_06" targetRef="Task_AsIs_07" />
+    <bpmn:sequenceFlow id="F_AI_8" sourceRef="Task_AsIs_07" targetRef="GW_AsIs_SplitBimb" />
+    <bpmn:sequenceFlow id="F_AI_9a" name="Bimbingan Lapangan" sourceRef="GW_AsIs_SplitBimb" targetRef="Task_AsIs_08" />
+    <bpmn:sequenceFlow id="F_AI_9b" name="Bimbingan Akademik" sourceRef="GW_AsIs_SplitBimb" targetRef="Task_AsIs_10" />
+    <bpmn:sequenceFlow id="F_AI_10" sourceRef="Task_AsIs_08" targetRef="Task_AsIs_09" />
+    <bpmn:sequenceFlow id="F_AI_11a" sourceRef="Task_AsIs_09" targetRef="GW_AsIs_JoinSem" />
+    <bpmn:sequenceFlow id="F_AI_11b" sourceRef="Task_AsIs_10" targetRef="GW_AsIs_JoinSem" />
+    <bpmn:sequenceFlow id="F_AI_12" sourceRef="GW_AsIs_JoinSem" targetRef="Task_AsIs_11" />
+    <bpmn:sequenceFlow id="F_AI_13" sourceRef="Task_AsIs_11" targetRef="Task_AsIs_12" />
+    <bpmn:sequenceFlow id="F_AI_14" sourceRef="Task_AsIs_12" targetRef="GW_AsIs_BerkasSem" />
+    <bpmn:sequenceFlow id="F_AI_Sem_Ya" name="Lengkap" sourceRef="GW_AsIs_BerkasSem" targetRef="Task_AsIs_13" />
+    <bpmn:sequenceFlow id="F_AI_Sem_Tdk" name="Belum" sourceRef="GW_AsIs_BerkasSem" targetRef="Task_AsIs_KembaliSem" />
+    <bpmn:sequenceFlow id="F_AI_LoopSem" sourceRef="Task_AsIs_KembaliSem" targetRef="Task_AsIs_11" />
+    <bpmn:sequenceFlow id="F_AI_15" sourceRef="Task_AsIs_13" targetRef="Task_AsIs_14" />
+    <bpmn:sequenceFlow id="F_AI_16" sourceRef="Task_AsIs_14" targetRef="Task_AsIs_15" />
+    <bpmn:sequenceFlow id="F_AI_17" sourceRef="Task_AsIs_15" targetRef="Task_AsIs_16" />
+    <bpmn:sequenceFlow id="F_AI_18" sourceRef="Task_AsIs_16" targetRef="Task_AsIs_17" />
+    <bpmn:sequenceFlow id="F_AI_19" sourceRef="Task_AsIs_17" targetRef="GW_AsIs_Revisi" />
+    <bpmn:sequenceFlow id="F_AI_Rev_Ya" name="Ya" sourceRef="GW_AsIs_Revisi" targetRef="Task_AsIs_18" />
+    <bpmn:sequenceFlow id="F_AI_Rev_Tdk" name="Belum" sourceRef="GW_AsIs_Revisi" targetRef="Task_AsIs_16" />
+    <bpmn:sequenceFlow id="F_AI_20" sourceRef="Task_AsIs_18" targetRef="GW_AsIs_SplitKumpul" />
+    <bpmn:sequenceFlow id="F_AI_SplitA" name="Google Form" sourceRef="GW_AsIs_SplitKumpul" targetRef="Task_AsIs_19A" />
+    <bpmn:sequenceFlow id="F_AI_SplitB" name="Berkas Fisik" sourceRef="GW_AsIs_SplitKumpul" targetRef="Task_AsIs_19B" />
+    <bpmn:sequenceFlow id="F_AI_21" sourceRef="Task_AsIs_19B" targetRef="Task_AsIs_20" />
+    <bpmn:sequenceFlow id="F_AI_22" sourceRef="Task_AsIs_20" targetRef="Task_AsIs_21" />
+    <bpmn:sequenceFlow id="F_AI_JoinA" sourceRef="Task_AsIs_19A" targetRef="GW_AsIs_JoinKumpul" />
+    <bpmn:sequenceFlow id="F_AI_JoinB" sourceRef="Task_AsIs_21" targetRef="GW_AsIs_JoinKumpul" />
+    <bpmn:sequenceFlow id="F_AI_23" sourceRef="GW_AsIs_JoinKumpul" targetRef="Task_AsIs_22" />
+    <bpmn:sequenceFlow id="F_AI_24" sourceRef="Task_AsIs_22" targetRef="Task_AsIs_23" />
+    <bpmn:sequenceFlow id="F_AI_25" sourceRef="Task_AsIs_23" targetRef="End_AsIs" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_KP_AsIs_V2">
+    <bpmndi:BPMNPlane id="BPMNPlane_KP_AsIs_V2" bpmnElement="Collaboration_KP_AsIs_V2">
+      <bpmndi:BPMNShape id="Shape_Participant_KP_AsIs_V2" bpmnElement="Participant_KP_AsIs_V2" isHorizontal="true">
+        <dc:Bounds x="40" y="80" width="3980" height="900" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_AsIs_Mhs" bpmnElement="Lane_AsIs_Mhs" isHorizontal="true">
+        <dc:Bounds x="70" y="80" width="3950" height="180" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_AsIs_Dosen" bpmnElement="Lane_AsIs_Dosen" isHorizontal="true">
+        <dc:Bounds x="70" y="260" width="3950" height="180" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_AsIs_Koor" bpmnElement="Lane_AsIs_Koor" isHorizontal="true">
+        <dc:Bounds x="70" y="440" width="3950" height="180" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_AsIs_Mitra" bpmnElement="Lane_AsIs_Mitra" isHorizontal="true">
+        <dc:Bounds x="70" y="620" width="3950" height="180" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_AsIs_HIMA" bpmnElement="Lane_AsIs_HIMA" isHorizontal="true">
+        <dc:Bounds x="70" y="800" width="3950" height="180" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start_AsIs" bpmnElement="Start_AsIs">
+        <dc:Bounds x="100" y="152" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_AsIs_01" bpmnElement="Task_AsIs_01">
+        <dc:Bounds x="170" y="140" width="140" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_AsIs_02" bpmnElement="Task_AsIs_02">
+        <dc:Bounds x="340" y="140" width="140" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_AsIs_03" bpmnElement="Task_AsIs_03">
+        <dc:Bounds x="340" y="500" width="140" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_AsIs_SKS" bpmnElement="GW_AsIs_SKS">
+        <dc:Bounds x="520" y="505" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_AsIs_TolakSKS" bpmnElement="Task_AsIs_TolakSKS">
+        <dc:Bounds x="480" y="445" width="130" height="42" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_AsIs_04" bpmnElement="Task_AsIs_04">
+        <dc:Bounds x="630" y="500" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_AsIs_05" bpmnElement="Task_AsIs_05">
+        <dc:Bounds x="810" y="140" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_AsIs_06" bpmnElement="Task_AsIs_06">
+        <dc:Bounds x="810" y="680" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_AsIs_07" bpmnElement="Task_AsIs_07">
+        <dc:Bounds x="990" y="140" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_AsIs_SplitBimb" bpmnElement="GW_AsIs_SplitBimb">
+        <dc:Bounds x="1170" y="145" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_AsIs_08" bpmnElement="Task_AsIs_08">
+        <dc:Bounds x="1260" y="680" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_AsIs_09" bpmnElement="Task_AsIs_09">
+        <dc:Bounds x="1440" y="680" width="150" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_AsIs_10" bpmnElement="Task_AsIs_10">
+        <dc:Bounds x="1260" y="320" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_AsIs_JoinSem" bpmnElement="GW_AsIs_JoinSem">
+        <dc:Bounds x="1620" y="145" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_AsIs_11" bpmnElement="Task_AsIs_11">
+        <dc:Bounds x="1700" y="140" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_AsIs_12" bpmnElement="Task_AsIs_12">
+        <dc:Bounds x="1700" y="500" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_AsIs_BerkasSem" bpmnElement="GW_AsIs_BerkasSem">
+        <dc:Bounds x="1880" y="505" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_AsIs_KembaliSem" bpmnElement="Task_AsIs_KembaliSem">
+        <dc:Bounds x="1835" y="445" width="145" height="42" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_AsIs_13" bpmnElement="Task_AsIs_13">
+        <dc:Bounds x="2000" y="500" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_AsIs_14" bpmnElement="Task_AsIs_14">
+        <dc:Bounds x="2180" y="320" width="140" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_AsIs_15" bpmnElement="Task_AsIs_15">
+        <dc:Bounds x="2350" y="320" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_AsIs_16" bpmnElement="Task_AsIs_16">
+        <dc:Bounds x="2350" y="140" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_AsIs_17" bpmnElement="Task_AsIs_17">
+        <dc:Bounds x="2530" y="320" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_AsIs_Revisi" bpmnElement="GW_AsIs_Revisi">
+        <dc:Bounds x="2710" y="325" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_AsIs_18" bpmnElement="Task_AsIs_18">
+        <dc:Bounds x="2800" y="320" width="150" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_AsIs_SplitKumpul" bpmnElement="GW_AsIs_SplitKumpul">
+        <dc:Bounds x="2980" y="145" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_AsIs_19A" bpmnElement="Task_AsIs_19A">
+        <dc:Bounds x="3070" y="95" width="155" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_AsIs_19B" bpmnElement="Task_AsIs_19B">
+        <dc:Bounds x="3070" y="185" width="155" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_AsIs_20" bpmnElement="Task_AsIs_20">
+        <dc:Bounds x="3260" y="860" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_AsIs_21" bpmnElement="Task_AsIs_21">
+        <dc:Bounds x="3435" y="860" width="155" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_AsIs_JoinKumpul" bpmnElement="GW_AsIs_JoinKumpul">
+        <dc:Bounds x="3620" y="505" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_AsIs_22" bpmnElement="Task_AsIs_22">
+        <dc:Bounds x="3700" y="500" width="145" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_AsIs_23" bpmnElement="Task_AsIs_23">
+        <dc:Bounds x="3870" y="500" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_AsIs" bpmnElement="End_AsIs">
+        <dc:Bounds x="3917" y="152" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_F_AI_1" bpmnElement="F_AI_1">
+        <di:waypoint x="136" y="170" />
+        <di:waypoint x="170" y="170" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_2" bpmnElement="F_AI_2">
+        <di:waypoint x="310" y="170" />
+        <di:waypoint x="340" y="170" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_3" bpmnElement="F_AI_3">
+        <di:waypoint x="410" y="200" />
+        <di:waypoint x="410" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_4" bpmnElement="F_AI_4">
+        <di:waypoint x="480" y="530" />
+        <di:waypoint x="520" y="530" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_SKS_Ya" bpmnElement="F_AI_SKS_Ya">
+        <di:waypoint x="570" y="530" />
+        <di:waypoint x="630" y="530" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_SKS_Tdk" bpmnElement="F_AI_SKS_Tdk">
+        <di:waypoint x="545" y="505" />
+        <di:waypoint x="545" y="487" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_LoopSKS" bpmnElement="F_AI_LoopSKS">
+        <di:waypoint x="480" y="466" />
+        <di:waypoint x="240" y="466" />
+        <di:waypoint x="240" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_5" bpmnElement="F_AI_5">
+        <di:waypoint x="775" y="530" />
+        <di:waypoint x="792" y="530" />
+        <di:waypoint x="792" y="170" />
+        <di:waypoint x="810" y="170" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_6" bpmnElement="F_AI_6">
+        <di:waypoint x="882" y="200" />
+        <di:waypoint x="882" y="680" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_7" bpmnElement="F_AI_7">
+        <di:waypoint x="955" y="710" />
+        <di:waypoint x="972" y="710" />
+        <di:waypoint x="972" y="170" />
+        <di:waypoint x="990" y="170" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_8" bpmnElement="F_AI_8">
+        <di:waypoint x="1135" y="170" />
+        <di:waypoint x="1170" y="170" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_9a" bpmnElement="F_AI_9a">
+        <di:waypoint x="1195" y="195" />
+        <di:waypoint x="1195" y="710" />
+        <di:waypoint x="1260" y="710" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_9b" bpmnElement="F_AI_9b">
+        <di:waypoint x="1195" y="195" />
+        <di:waypoint x="1195" y="350" />
+        <di:waypoint x="1260" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_10" bpmnElement="F_AI_10">
+        <di:waypoint x="1405" y="710" />
+        <di:waypoint x="1440" y="710" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_11a" bpmnElement="F_AI_11a">
+        <di:waypoint x="1590" y="710" />
+        <di:waypoint x="1645" y="710" />
+        <di:waypoint x="1645" y="195" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_11b" bpmnElement="F_AI_11b">
+        <di:waypoint x="1405" y="350" />
+        <di:waypoint x="1600" y="350" />
+        <di:waypoint x="1600" y="170" />
+        <di:waypoint x="1620" y="170" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_12" bpmnElement="F_AI_12">
+        <di:waypoint x="1670" y="170" />
+        <di:waypoint x="1700" y="170" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_13" bpmnElement="F_AI_13">
+        <di:waypoint x="1772" y="200" />
+        <di:waypoint x="1772" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_14" bpmnElement="F_AI_14">
+        <di:waypoint x="1845" y="530" />
+        <di:waypoint x="1880" y="530" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_Sem_Ya" bpmnElement="F_AI_Sem_Ya">
+        <di:waypoint x="1930" y="530" />
+        <di:waypoint x="2000" y="530" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_Sem_Tdk" bpmnElement="F_AI_Sem_Tdk">
+        <di:waypoint x="1905" y="505" />
+        <di:waypoint x="1905" y="487" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_LoopSem" bpmnElement="F_AI_LoopSem">
+        <di:waypoint x="1835" y="466" />
+        <di:waypoint x="1745" y="466" />
+        <di:waypoint x="1745" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_15" bpmnElement="F_AI_15">
+        <di:waypoint x="2145" y="530" />
+        <di:waypoint x="2162" y="530" />
+        <di:waypoint x="2162" y="350" />
+        <di:waypoint x="2180" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_16" bpmnElement="F_AI_16">
+        <di:waypoint x="2320" y="350" />
+        <di:waypoint x="2350" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_17" bpmnElement="F_AI_17">
+        <di:waypoint x="2422" y="320" />
+        <di:waypoint x="2422" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_18" bpmnElement="F_AI_18">
+        <di:waypoint x="2495" y="170" />
+        <di:waypoint x="2512" y="170" />
+        <di:waypoint x="2512" y="350" />
+        <di:waypoint x="2530" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_19" bpmnElement="F_AI_19">
+        <di:waypoint x="2675" y="350" />
+        <di:waypoint x="2710" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_Rev_Ya" bpmnElement="F_AI_Rev_Ya">
+        <di:waypoint x="2760" y="350" />
+        <di:waypoint x="2800" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_Rev_Tdk" bpmnElement="F_AI_Rev_Tdk">
+        <di:waypoint x="2735" y="325" />
+        <di:waypoint x="2735" y="170" />
+        <di:waypoint x="2495" y="170" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_20" bpmnElement="F_AI_20">
+        <di:waypoint x="2950" y="350" />
+        <di:waypoint x="3005" y="350" />
+        <di:waypoint x="3005" y="195" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_SplitA" bpmnElement="F_AI_SplitA">
+        <di:waypoint x="3005" y="145" />
+        <di:waypoint x="3005" y="123" />
+        <di:waypoint x="3070" y="123" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_SplitB" bpmnElement="F_AI_SplitB">
+        <di:waypoint x="3005" y="195" />
+        <di:waypoint x="3005" y="213" />
+        <di:waypoint x="3070" y="213" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_21" bpmnElement="F_AI_21">
+        <di:waypoint x="3147" y="241" />
+        <di:waypoint x="3147" y="890" />
+        <di:waypoint x="3260" y="890" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_22" bpmnElement="F_AI_22">
+        <di:waypoint x="3405" y="890" />
+        <di:waypoint x="3435" y="890" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_JoinA" bpmnElement="F_AI_JoinA">
+        <di:waypoint x="3225" y="123" />
+        <di:waypoint x="3645" y="123" />
+        <di:waypoint x="3645" y="505" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_JoinB" bpmnElement="F_AI_JoinB">
+        <di:waypoint x="3590" y="890" />
+        <di:waypoint x="3645" y="890" />
+        <di:waypoint x="3645" y="555" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_23" bpmnElement="F_AI_23">
+        <di:waypoint x="3670" y="530" />
+        <di:waypoint x="3700" y="530" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_24" bpmnElement="F_AI_24">
+        <di:waypoint x="3845" y="530" />
+        <di:waypoint x="3870" y="530" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_AI_25" bpmnElement="F_AI_25">
+        <di:waypoint x="3935" y="500" />
+        <di:waypoint x="3935" y="188" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
